@@ -1,6 +1,18 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "./components/Login/Login";
-import AdminDashboard from "./components/AdminDashboard/AdminDashboard";
+// Admin
+import AdminLayout from "./components/Admin/AdminLayout";
+import AdminDashboard from "./components/Admin/AdminDashboard";
+import ComingSoon from "./components/Admin/ComingSoon";
+import AdminUserManagement from "./components/Admin/AdminUserManagement";
+import AdminAcademicHierarchy from "./components/Admin/AdminAcademicHierarchy";
+import AdminBulkImport from "./components/Admin/AdminBulkImport";
+import AdminGradingSystem from "./components/Admin/AdminGradingSystem";
+import AdminCourseManagement from "./components/Admin/AdminCourseManagement";
+import AdminAssessments from "./components/Admin/AdminAssessments";
+import AdminCompetencyTracker from "./components/Admin/AdminCompetencyTracker";
+import AdminCommunication from "./components/Admin/AdminCommunication";
+import AdminVideoMeetings from "./components/Admin/AdminVideoMeeting";
 
 // Student
 import StudentOnboarding from "./components/StudentOnboarding/StudentOnboarding";
@@ -30,7 +42,24 @@ function App() {
       <Routes>
         <Route path="/" element={<Login />} />
 
-        <Route path="/admin" element={<AdminDashboard />} />
+        {/* Admin layout + nested pages */}
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<AdminDashboard />} />
+          {/* Baki page gulo design hole ComingSoon-er jaygay boshbe */}
+          <Route path="users" element={<AdminUserManagement />} />
+          <Route path="hierarchy" element={<AdminAcademicHierarchy />} />
+          <Route path="import" element={<AdminBulkImport />} />
+          <Route path="grading" element={<AdminGradingSystem />} />
+          <Route path="courses" element={<AdminCourseManagement />} />
+          <Route path="assessments" element={<AdminAssessments />} />
+          <Route path="competency" element={<AdminCompetencyTracker />} />
+          <Route path="communication" element={<AdminCommunication />} />
+          <Route path="meetings" element={<AdminVideoMeetings />} />
+          <Route
+            path="monitoring"
+            element={<ComingSoon title="Monitoring" backTo="/admin" />}
+          />
+        </Route>
 
         {/* Student onboarding (layout chara) */}
         <Route path="/student/onboarding" element={<StudentOnboarding />} />
@@ -58,7 +87,10 @@ function App() {
           <Route path="monitoring" element={<InstructorMonitoring />} />
         </Route>
 
-        <Route path="/forgot-password" element={<div>Forgot Password Page</div>} />
+        <Route
+          path="/forgot-password"
+          element={<div>Forgot Password Page</div>}
+        />
         <Route path="/unauthorized" element={<div>Access Denied</div>} />
       </Routes>
     </BrowserRouter>
